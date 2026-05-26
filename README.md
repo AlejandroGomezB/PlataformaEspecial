@@ -21,6 +21,8 @@ Local: http://localhost:4200/
 # Documentacion
 La aplicacion hace uso de Swagger para generar la documentacion de los endpoints, por la versatilidad que nos brinda para documentar y realziacion de pruebas.
 
-Para ingresar accederemos a traves de la siguiente ruta: 
+Para ingresar accederemos a traves de la siguiente ruta:
+
 API1: http://localhost:8081/plataformaEspecial/1/api/swagger-ui/index.html#/
+
 API2:  http://localhost:8082/plataformaEspecial/2/api/swagger-ui/index.html#/
