@@ -25,7 +25,7 @@ public class OperacionService {
     @Value("${secretKey}")
     public String aesKey;
 
-    public final SecretKey secretKey = new SecretKeySpec(aesKey.getBytes(), "AES");
+    //public final SecretKey secretKey = new SecretKeySpec(aesKey.getBytes(), "AES");
 
     public OperacionResponseDto postOperacion(OperacionRequestDto operacion){
         try{

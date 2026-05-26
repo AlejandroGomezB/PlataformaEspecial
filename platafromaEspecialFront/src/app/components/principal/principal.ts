@@ -17,12 +17,9 @@ import { OperacionInterface } from '../../interface/operacion-interface';
   styleUrl: './principal.css',
 })
 export class Principal {
-
-  isBrowser: boolean = false;
   error:boolean = false
   
-  form = { nombre: '', email: '', pase: '' };
-  message: string = '';
+  message: any = '';
   mostrarMensaje = signal(true);
   mostrarSeccion = signal(false);
   mostrarRegistro = signal(true);
@@ -78,10 +75,11 @@ export class Principal {
           this.message = data.error.message
           console.log(data)
           this.mostrarMensaje.set(true);
+          this.ocultarMensaje();
       },
       next: (data: any) => {
         this.error = false
-        this.message = 'Se registro correctamente'
+        this.message = 'Se registro usuario correctamente'
         this.recordModel.set({
           name: '',
           password: '',
@@ -91,29 +89,30 @@ export class Principal {
         this.mostrarMensaje.set(true);
         this.mostrarSeccion.set(true);
         this.mostrarRegistro.set(false);
+        this.ocultarMensaje();
       },
     });
-
-    this.ocultarMensaje();
-
   }
 
   onSubmitOperacion(event: Event): void {
     event.preventDefault();
     
     this.mostrarMensaje.set(true);
-    if (this.recordForm().invalid()) return;
+    if (this.operationForm().invalid()) return;
 
     this.service.postOperation(this.operationModel()).subscribe({
       error: (data: any) => {
           this.error = true
-          this.message = data.error.message
+          this.message = data.error.details
           console.log(data)
+          this.mostrarMensaje.set(true);
+          this.ocultarMensaje();
           
         },
       next: (data: any) => {
+        console.log(data);
         this.error = false
-        this.message = 'Se registro correctamente'
+        this.message = 'Se registro operacion correctamente'
         this.operationModel.set({
           operacion: '',
           importe: 0,
@@ -121,10 +120,11 @@ export class Principal {
           secreto:''
         });
         this.operationForm().reset();
+        this.mostrarMensaje.set(true);
+        this.mostrarMensaje.set(true);
+        this.ocultarMensaje();
       }
     })
-
-    this.ocultarMensaje();
   }
 
   ocultarMensaje(): void {
