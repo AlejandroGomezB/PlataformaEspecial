@@ -1,0 +1,161 @@
+@if(mostrarRegistro()) {
+<section id="registro" class="section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-7 col-md-9">
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+          <div class="bg-dark text-white text-center py-4">
+            <h2 class="fw-bold mb-1">
+               Registro
+            </h2>
+          </div>
+          <div class="card-body p-4 p-md-5">
+            <form class="row g-3" (submit)="onSubmit($event)">
+                <div class="col-md-12">
+                    <label class="form-label fw-semibold">
+                    Usuario
+                    </label>
+                    <input type="text" [formField]="recordForm.name" class="form-control rounded-3" placeholder="Ingresa tu usuario">
+                    @if (recordForm.name().touched() && recordForm.name().invalid()) {
+                        <div class="error-list">
+                            @for (error of recordForm.name().errors(); track error) {
+                            <p>{{ error.message }}</p>
+                            }
+                        </div>
+                    }
+                </div>
+                <div class="col-md-12 mt-3">
+                    <label class="form-label fw-semibold">
+                    Password
+                    </label>
+                    <input type="password" [formField]="recordForm.password" class="form-control rounded-3" placeholder="Ingresa tu contraseña">
+                    @if (recordForm.password().touched() && recordForm.password().invalid()) {
+                        <div class="error-list">
+                            @for (error of recordForm.password().errors(); track error) {
+                            <p>{{ error.message }}</p>
+                            }
+                        </div>
+                    }
+                </div>
+                <div class="col-12 mt-4">
+                  <div class="d-grid">
+                    <button type="submit" class="btn btn-primary btn-lg rounded-3">
+                       Regístrame
+                    </button>
+                  </div>
+                </div>
+                @if(message != ''){
+                    @if(mostrarMensaje()){
+                        @if(error){
+                            <div class="alert alert-danger text-center shadow rounded-4 border-0 p-4 mb-0 mt-4">
+                                <p class="mb-0 fs-5">{{message}}</p>
+                            </div>
+                        }@else {
+                            <div class="alert alert-success text-center shadow rounded-4 border-0 p-4 mb-0 mt-4">
+                                <p class="mb-0 fs-5">{{message}}</p>
+                            </div>
+                        }
+                    }
+                }
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+}
+
+@if(mostrarSeccion()) {
+<section id="registro" class="section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-7 col-md-9">
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+          <div class="bg-dark text-white text-center py-4">
+            <h2 class="fw-bold mb-1">
+               Registro Operacion
+            </h2>
+          </div>
+          <div class="card-body p-4 p-md-5">
+            <form class="row g-3" (submit)="onSubmitOperacion($event)">
+                <div class="col-md-12">
+                    <label class="form-label fw-semibold">
+                    Operacion
+                    </label>
+                    <input type="text" [formField]="operationForm.operacion" class="form-control rounded-3" placeholder="Ingresa tu usuario">
+                    @if (operationForm.operacion().touched() && operationForm.operacion().invalid()) {
+                        <div class="error-list">
+                            @for (error of operationForm.operacion().errors(); track error) {
+                            <p>{{ error.message }}</p>
+                            }
+                        </div>
+                    }
+                </div>
+                <div class="col-md-12 mt-3">
+                    <label class="form-label fw-semibold">
+                    Importe
+                    </label>
+                    <input type="number" [formField]="operationForm.importe" class="form-control rounded-3" placeholder="Ingresa tu usuario">
+                    @if (operationForm.importe().touched() && operationForm.importe().invalid()) {
+                        <div class="error-list">
+                            @for (error of operationForm.importe().errors(); track error) {
+                            <p>{{ error.message }}</p>
+                            }
+                        </div>
+                    }
+                </div>
+                <div class="col-md-12 mt-3">
+                    <label class="form-label fw-semibold">
+                    Cliente
+                    </label>
+                    <input type="text" [formField]="operationForm.cliente" class="form-control rounded-3" placeholder="Ingresa tu usuario">
+                    @if (operationForm.cliente().touched() && operationForm.cliente().invalid()) {
+                        <div class="error-list">
+                            @for (error of operationForm.cliente().errors(); track error) {
+                            <p>{{ error.message }}</p>
+                            }
+                        </div>
+                    }
+                </div>
+                <div class="col-md-12 mt-3">
+                    <label class="form-label fw-semibold">
+                    Secreto
+                    </label>
+                    <input type="text" [formField]="operationForm.secreto" class="form-control rounded-3" placeholder="Ingresa tu contraseña">
+                    @if (operationForm.secreto().touched() && operationForm.secreto().invalid()) {
+                        <div class="error-list">
+                            @for (error of operationForm.secreto().errors(); track error) {
+                            <p>{{ error.message }}</p>
+                            }
+                        </div>
+                    }
+                </div>
+                <div class="col-12 mt-4">
+                  <div class="d-grid">
+                    <button type="submit" class="btn btn-primary btn-lg rounded-3">
+                       Registrar
+                    </button>
+                  </div>
+                </div>
+                @if(message != ''){
+                    @if(mostrarMensaje()){
+                        @if(error){
+                            <div class="alert alert-danger text-center shadow rounded-4 border-0 p-4 mb-0 mt-4">
+                                <p class="mb-0 fs-5">{{message}}</p>
+                            </div>
+                        }@else {
+                            <div class="alert alert-success text-center shadow rounded-4 border-0 p-4 mb-0 mt-4">
+                                <p class="mb-0 fs-5">{{message}}</p>
+                            </div>
+                        }
+                    }
+                }
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+}
